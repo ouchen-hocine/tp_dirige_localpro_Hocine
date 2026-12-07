@@ -1,6 +1,6 @@
 # Rapport · Projet TP dirigé LocaPro
 
-**Étudiant :** <login>
+**Étudiant :** hocine ouchen
 
 Pour chaque étape : la mesure obtenue (reprise de `results/mesures.json`), la limite constatée, et pourquoi passer à la base suivante. Deux ou trois phrases suffisent ; c'est le raisonnement qui est évalué.
 
@@ -8,7 +8,7 @@ Pour chaque étape : la mesure obtenue (reprise de `results/mesures.json`), la l
 
 | Étape | Base | Mesure obtenue | Limite constatée | Pourquoi passer à la suivante |
 | --- | --- | --- | --- | --- |
-| 1 | PostgreSQL | | | |
+| 1 | PostgreSQL | 10 réservations confirmées sur 10 unités disponibles(50 clients, 0 surréservation) ; table large : 18 colonnes d'attributs avec 82,1 % de cases vides (3,607 ms en médiane pour une recherche à 3 critères) ; modèle EAV : 3 jointures pour 3 critères (4,972 ms en médiane pour la même recherche) | Le compromis relationnel est impossible sur un catalogue hétérogène. La table large gaspille 82,1 % de stockage en NULL et exige un ALTER TABLE à chaque nouvelle catégorie, tandis que l'EAV impose N auto-jointures pour N critères et perd le typage natif | Passer à MongoDB pour stocker chaque équipement avec ses seuls attributs utiles (zéro case vide, typage conservé) et filtrer sur plusieurs critères sans aucune jointure. |
 | 2 | MongoDB | | | |
 | 3 | Redis | | | |
 | 4 | Cassandra | | | |
@@ -16,7 +16,21 @@ Pour chaque étape : la mesure obtenue (reprise de `results/mesures.json`), la l
 | 6 | pgvector | | | |
 | 7 | Assemblage | | | |
 
-**Conditions de mesure** (machine, mémoire donnée à Docker, nombre de clients simultanés, autres programmes ouverts) :
+**Conditions de mesure** (machine, mémoire donnée à Docker, nombre de clients simultanés, autres programmes ouverts) : PC portable ASUS Latitude 3440 sous Ubuntu Linux (Intel Core i5-1235U, 16 Go RAM), Docker Engine natif avec ~15,3 GiB de RAM accessibles, 50 clients simultanés pour les tests de concurrence, VS Code, Zoom et navigateur ouverts en arrière-plan.
+
+4. Sauvegarder le jalon Git et lancer l'étape 2
+
+Une fois RAPPORT.md enregistré (Ctrl+S), exécute dans ton terminal :
+Bash
+
+git add -A && git commit -m "étape 1" && git tag jalon-1 && git push --tags
+
+Puis démarre les bases de l'étape 2 :
+Bash
+
+./bases.sh demarrer 2
+
+Dis-moi quand c'est fait et colle la première cellule À compléter d'etapes/etape2_mongodb.ipynb.
 
 ## Questions de l'étape 4
 
